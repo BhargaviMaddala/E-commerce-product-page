@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Saiket Amazon Store</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h2>Saiket Amazon</h2>
+  <input type="text" id="search" placeholder="Search products..." onkeyup="searchProducts()">
+  <select id="priceFilter" onchange="filterPrice()">
+    <option value="all">All prices</option>
+    <option value="2000">Below ₹2000</option>
+    <option value="10000">Below ₹10000</option>
+  </select>
+  <button onclick="toggleDark()">🌙</button>
+</header>
+<!-- Payment Modal -->
+<div id="paymentModal" class="modal">
+  <div class="modal-content">
+    <h3>Select Payment Method</h3>
+    <label>
+      <input type="radio" name="payment" checked> Cash on Delivery
+    </label>
+
+    <button onclick="confirmOrder()">Confirm Order</button>
+    <button onclick="closePayment()">Cancel</button>
+  </div>
+</div>
+
+
+<div class="main">
+  <div class="products" id="productList"></div>
+
+  <div class="cart">
+    <h3>🛒 Cart</h3>
+    <div id="cartItems"></div>
+    <p>Total: ₹<span id="total">0</span></p>
+    <button onclick="checkout()">Cash On Delivery</button>
+  </div>
+</div>
+
+<h3 class="orders-title">Order History</h3>
+<div id="orders"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
